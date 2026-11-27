@@ -189,7 +189,14 @@ export default function SuperAdminImpultienda() {
                   </div>
                   <div className="mt-2 grid gap-1 text-xs text-muted-foreground sm:grid-cols-4">
                     <span>Cobro: {money(s.amount, s.currency)}</span>
-                    <span>Pagos: {s.payments_count}</span>
+                    <span>
+                      Pagos: {s.payments_count}
+                      {s.bonus_months > 0 && (
+                        <span className="ml-1 font-medium text-primary">
+                          · +{s.bonus_months === 1 ? "1 mes" : `${s.bonus_months} meses`} de regalo
+                        </span>
+                      )}
+                    </span>
                     <span>Último: {s.last_paid_on ? formatDateISO(s.last_paid_on) : "—"}</span>
                     <span>Cubierto hasta: {s.current_period_end ? formatDateISO(s.current_period_end) : "—"}</span>
                   </div>

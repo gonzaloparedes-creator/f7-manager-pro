@@ -1739,6 +1739,8 @@ export type Database = {
           order_id: string | null
           order_number: number | null
           payments_count: number
+          promo_code: string | null
+          bonus_months: number
           plan_type: string
           product_id: string | null
           status: string
@@ -1763,6 +1765,8 @@ export type Database = {
           order_id?: string | null
           order_number?: number | null
           payments_count?: number
+          promo_code?: string | null
+          bonus_months?: number
           plan_type: string
           product_id?: string | null
           status?: string
@@ -1787,6 +1791,8 @@ export type Database = {
           order_id?: string | null
           order_number?: number | null
           payments_count?: number
+          promo_code?: string | null
+          bonus_months?: number
           plan_type?: string
           product_id?: string | null
           status?: string
