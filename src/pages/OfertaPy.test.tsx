@@ -53,10 +53,10 @@ describe("/py (landing del VSL para Paraguay)", () => {
     expect(openedText(open)).toBe(PY.whatsapp.message + " (Vi el video)");
   });
 
-  it("los botones de los planes también llevan la marca (Vi el video)", () => {
+  it("el WhatsApp de cada plan también lleva la marca (Vi el video)", () => {
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
     renderPage();
-    fireEvent.click(screen.getAllByRole("button", { name: /Elegir este plan/ })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /otro medio de pago/ })[0]);
     expect(openedText(open)).toMatch(/\(Vi el video\)$/);
   });
 

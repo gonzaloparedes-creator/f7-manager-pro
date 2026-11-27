@@ -6,9 +6,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Sparkles, Check, Crown, Clock, CalendarClock, RefreshCw } from "lucide-react";
+import { Sparkles, Check, Crown, Clock, CalendarClock, RefreshCw, CreditCard } from "lucide-react";
 import { choosePlanMessage, openUpgradeWhatsApp, renewPlanMessage } from "@/lib/upgrade";
-import { PLAN_LABELS, PLAN_FEATURES, PRICING, PLAN_MESSAGES, TALLER_LADDER, type PlanType } from "@/lib/plans";
+import { PLAN_LABELS, PLAN_FEATURES, PRICING, PLAN_MESSAGES, TALLER_LADDER, type Cycle, type PlanType } from "@/lib/plans";
+import { openCheckout } from "@/lib/impultienda";
 import { usePlanExpiry } from "@/hooks/usePlanExpiry";
 import PlanExpiryBar from "@/components/PlanExpiryBar";
 import { CYCLE_LABELS, formatDateISO } from "@/lib/subscriptionReceipt";
@@ -22,6 +23,12 @@ export default function SubscriptionTab() {
   const { info: expiry } = usePlanExpiry();
   const [createdAt, setCreatedAt] = useState<string | null>(null);
   const [companyName, setCompanyName] = useState<string>("");
+  const [userEmail, setUserEmail] = useState<string>("");
+  const [cardCycle, setCardCycle] = useState<Cycle>("mensual");
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setUserEmail(data.user?.email ?? ""));
+  }, []);
 
   useEffect(() => {
     if (!companyId) return;
@@ -147,6 +154,56 @@ export default function SubscriptionTab() {
               </div>
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      {/* Débito automático con tarjeta (checkout de Impultienda). El pago se aplica solo a esta
+          empresa cuando el email con el que se paga es el del admin (impultienda-webhook). */}
+      <Card className="border-primary/30">
+        <CardContent className="space-y-4 p-6">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary ring-1 ring-primary/30">
+              <CreditCard className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="font-semibold">Pagá con tarjeta y olvidate de renovar</div>
+              <div className="text-sm text-muted-foreground">
+                Se debita solo cada mes, semestre o año, y tu plan se renueva automáticamente.
+              </div>
+            </div>
+          </div>
+          <div className="inline-flex rounded-full border border-border bg-card p-1">
+            {(["mensual", "semestral", "anual"] as Cycle[]).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCardCycle(c)}
+                className={
+                  "rounded-full px-3.5 py-2 text-xs font-semibold transition-colors " +
+                  (cardCycle === c ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground")
+                }
+              >
+                {CYCLE_LABELS[c]}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+            {[plan, ...upgradeOptions].map((p) => (
+              <Button
+                key={p}
+                variant={p === plan ? "default" : "outline"}
+                onClick={() => openCheckout(p, cardCycle)}
+                className="sm:flex-1"
+              >
+                {p === plan ? "Seguir con" : "Pasar a"} Plan {PLAN_LABELS[p]} · US$ {PRICING[p][cardCycle].usd} / Gs.{" "}
+                {PRICING[p][cardCycle].gs.toLocaleString("es-PY")}
+              </Button>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Importante: pagá con el mismo email de tu cuenta{userEmail ? ` (${userEmail})` : ""} para que el pago se
+            aplique solo. El nuevo período empieza cuando termina el que ya tenés pago.
+          </p>
         </CardContent>
       </Card>
 

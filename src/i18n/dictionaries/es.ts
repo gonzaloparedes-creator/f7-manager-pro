@@ -40,6 +40,9 @@ export const es = {
     perYear: "/ año",
     equivalent: "Equivale a {amount} / mes",
     choose: "Elegir este plan",
+    payCard: "Pagar con tarjeta",
+    payCardHint: "Se cobra solo de tu tarjeta en cada ciclo (mes, semestre o año).",
+    payWhatsapp: "¿Preferís otro medio de pago? Escribinos por WhatsApp",
     guaranteeNote: "Todos los planes incluyen la garantía de {days}: si no te sirve, te devolvemos todo tu dinero.",
     badges: { pro: "Más Popular", business: "Todo en Uno", retail: "Solo Ventas" },
     plans: {

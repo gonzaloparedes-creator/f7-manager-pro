@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useSuperAdmin } from "@/hooks/useSuperAdmin";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShieldCheck, Globe2, Building2, Rocket, BarChart3, Receipt, BellRing, Landmark, Link2 } from "lucide-react";
+import { ShieldCheck, Globe2, Building2, Rocket, BarChart3, Receipt, BellRing, Landmark, Link2, CreditCard } from "lucide-react";
 
 export default function SuperAdminHome() {
   const { isSuperAdmin, loading } = useSuperAdmin();
@@ -47,6 +47,12 @@ export default function SuperAdminHome() {
       icon: Link2,
       title: "Links de alta pagada",
       desc: "Después de cobrar, un link de un solo uso: el cliente se registra con su plan ya activo y la garantía de 7 días.",
+    },
+    {
+      to: "/superadmin/impultienda",
+      icon: CreditCard,
+      title: "Cobros con Impultienda",
+      desc: "Clientes con débito automático en tarjeta: renovaciones, bajas, links de alta y cada aviso recibido.",
     },
     {
       to: "/superadmin/fundadores",

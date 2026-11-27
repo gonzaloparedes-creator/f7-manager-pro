@@ -37,6 +37,9 @@ export const en: LandingDict = {
     perYear: "/ year",
     equivalent: "Equivalent to {amount} / month",
     choose: "Choose this plan",
+    payCard: "Pay by card",
+    payCardHint: "Charged to your card each billing cycle (month, semester or year).",
+    payWhatsapp: "Prefer another payment method? Message us on WhatsApp",
     guaranteeNote: "All plans include the {dayCount}-day guarantee: if it doesn't work for you, we refund all your money.",
     badges: { pro: "Most Popular", business: "All-in-One", retail: "Sales Only" },
     plans: {

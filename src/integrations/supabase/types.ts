@@ -1684,9 +1684,124 @@ export type Database = {
         }
         Relationships: []
       }
+      impultienda_events: {
+        Row: {
+          delivery_id: string
+          error: string | null
+          event: string
+          is_test: boolean
+          payload: Json
+          processed_at: string | null
+          received_at: string
+          result: string | null
+          sub_key: string | null
+        }
+        Insert: {
+          delivery_id: string
+          error?: string | null
+          event: string
+          is_test?: boolean
+          payload: Json
+          processed_at?: string | null
+          received_at?: string
+          result?: string | null
+          sub_key?: string | null
+        }
+        Update: {
+          delivery_id?: string
+          error?: string | null
+          event?: string
+          is_test?: boolean
+          payload?: Json
+          processed_at?: string | null
+          received_at?: string
+          result?: string | null
+          sub_key?: string | null
+        }
+        Relationships: []
+      }
+      impultienda_subscriptions: {
+        Row: {
+          amount: number | null
+          billing_cycle: string
+          buyer_country: string | null
+          buyer_email: string
+          buyer_name: string | null
+          buyer_phone: string | null
+          company_id: string | null
+          created_at: string
+          currency: string | null
+          current_period_end: string | null
+          invite_id: string | null
+          last_event: string | null
+          last_event_at: string | null
+          last_paid_on: string | null
+          order_id: string | null
+          order_number: number | null
+          payments_count: number
+          plan_type: string
+          product_id: string | null
+          status: string
+          sub_key: string
+          updated_at: string
+        }
+        Insert: {
+          amount?: number | null
+          billing_cycle: string
+          buyer_country?: string | null
+          buyer_email: string
+          buyer_name?: string | null
+          buyer_phone?: string | null
+          company_id?: string | null
+          created_at?: string
+          currency?: string | null
+          current_period_end?: string | null
+          invite_id?: string | null
+          last_event?: string | null
+          last_event_at?: string | null
+          last_paid_on?: string | null
+          order_id?: string | null
+          order_number?: number | null
+          payments_count?: number
+          plan_type: string
+          product_id?: string | null
+          status?: string
+          sub_key: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number | null
+          billing_cycle?: string
+          buyer_country?: string | null
+          buyer_email?: string
+          buyer_name?: string | null
+          buyer_phone?: string | null
+          company_id?: string | null
+          created_at?: string
+          currency?: string | null
+          current_period_end?: string | null
+          invite_id?: string | null
+          last_event?: string | null
+          last_event_at?: string | null
+          last_paid_on?: string | null
+          order_id?: string | null
+          order_number?: number | null
+          payments_count?: number
+          plan_type?: string
+          product_id?: string | null
+          status?: string
+          sub_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       signup_invites: {
         Row: {
           amount_gs: number | null
+          buyer_email: string | null
+          impultienda_sub_key: string | null
+          receipt_id: string | null
+          source: string
           billing_cycle: string
           code: string
           created_at: string
@@ -1704,6 +1819,10 @@ export type Database = {
         }
         Insert: {
           amount_gs?: number | null
+          buyer_email?: string | null
+          impultienda_sub_key?: string | null
+          receipt_id?: string | null
+          source?: string
           billing_cycle: string
           code?: string
           created_at?: string
@@ -1721,6 +1840,10 @@ export type Database = {
         }
         Update: {
           amount_gs?: number | null
+          buyer_email?: string | null
+          impultienda_sub_key?: string | null
+          receipt_id?: string | null
+          source?: string
           billing_cycle?: string
           code?: string
           created_at?: string
@@ -1841,6 +1964,16 @@ export type Database = {
       get_company_currency_by_code: { Args: { _code: string }; Returns: string }
       get_company_currency_by_tracking: { Args: { _token: string }; Returns: string }
       get_storefront_currency: { Args: { _slug: string }; Returns: string }
+      claim_impultienda_purchase: {
+        Args: { _email: string; _order_number: number }
+        Returns: {
+          billing_cycle: string | null
+          code: string | null
+          plan_expires_at: string | null
+          plan_type: string | null
+          status: string
+        }[]
+      }
       get_signup_invite: {
         Args: { _code: string }
         Returns: {

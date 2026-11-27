@@ -67,10 +67,10 @@ describe("/latam (landing del VSL para el resto de Latinoamérica)", () => {
     expect(openedText(open)).toBe(LATAM.whatsapp.message + " (Vi el video · Latam)");
   });
 
-  it("los botones de los planes también llevan la marca de /latam", () => {
+  it("el WhatsApp de cada plan también lleva la marca de /latam", () => {
     const open = vi.spyOn(window, "open").mockImplementation(() => null);
     renderPage();
-    fireEvent.click(screen.getAllByRole("button", { name: /Elegir este plan/ })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /otro medio de pago/ })[0]);
     expect(openedText(open)).toMatch(/\(Vi el video · Latam\)$/);
   });
 

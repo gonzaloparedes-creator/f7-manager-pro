@@ -24,6 +24,9 @@ verify_jwt = false
 [functions.report-purchase]
 verify_jwt = false
 
+[functions.impultienda-webhook]
+verify_jwt = false
+
 [functions.admin-create-user]
 verify_jwt = true
 

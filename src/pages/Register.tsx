@@ -89,7 +89,8 @@ export default function Register() {
   const [fullName, setFullName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [phoneLocal, setPhoneLocal] = useState("");
-  const [email, setEmail] = useState("");
+  // /activar manda el email con el que pagó en Impultienda.
+  const [email, setEmail] = useState(searchParams.get("email") ?? "");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();

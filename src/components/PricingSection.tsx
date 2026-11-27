@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, CreditCard } from "lucide-react";
 import { type PlanType, type Cycle, PRICING } from "@/lib/plans";
+import { openCheckout } from "@/lib/impultienda";
 import { Rich } from "@/i18n/Rich";
 import { formatNumber, type Lang } from "@/i18n/language";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -38,7 +39,8 @@ export function PricingSection({
   const cycleSuffix: Record<Cycle, string> = { mensual: p.perMonth, semestral: p.perSemester, anual: p.perYear };
   const money = (amount: number) => fmt(amount, currency, lang, p.usdPrefix);
 
-  // No hay prueba gratis: el botón de cada plan abre WhatsApp para elegirlo.
+  // No hay prueba gratis. Cada plan se paga con tarjeta en el checkout de Impultienda
+  // (débito automático según el ciclo elegido) o se coordina por WhatsApp (transferencia).
   const renderCard = (
     plan: Plan,
     opts: { title: string; accent?: boolean; badgeLabel?: string },
@@ -92,14 +94,24 @@ export function PricingSection({
 
         <div className="mt-7 pt-2">
           {opts.accent ? (
-            <Button onClick={() => onContact(copy.message)} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-              {p.choose}
+            <Button onClick={() => openCheckout(plan, cycle)} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+              <CreditCard className="mr-2 h-4 w-4" />
+              {p.payCard}
             </Button>
           ) : (
-            <Button onClick={() => onContact(copy.message)} variant="outline" className="w-full border-primary/40 text-foreground hover:bg-primary/10 hover:text-primary">
-              {p.choose}
+            <Button onClick={() => openCheckout(plan, cycle)} variant="outline" className="w-full border-primary/40 text-foreground hover:bg-primary/10 hover:text-primary">
+              <CreditCard className="mr-2 h-4 w-4" />
+              {p.payCard}
             </Button>
           )}
+          <p className="mt-2 text-center text-[11px] text-muted-foreground">{p.payCardHint}</p>
+          <button
+            type="button"
+            onClick={() => onContact(copy.message)}
+            className="mt-2 w-full text-center text-xs font-medium text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+          >
+            {p.payWhatsapp}
+          </button>
         </div>
       </Card>
     );
