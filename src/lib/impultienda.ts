@@ -1,10 +1,11 @@
 import type { Cycle, PlanType } from "@/lib/plans";
 
 // Checkout de Impultienda (cobro con tarjeta y débito automático por Impul Pay).
-// Un embudo por plan y ciclo: f7manager.impultienda.ar/o/<plan>-<ciclo>.
+// Un embudo por plan y ciclo: checkout.f7manager.com/o/<plan>-<ciclo> (subdominio propio
+// conectado a Impultienda; f7manager.impultienda.ar sigue sirviendo lo mismo en paralelo).
 // Paraguay paga en guaraníes (precio fijo del mercado «Paraguay»); el resto, en dólares.
 // Lo que pasa después del pago lo maneja la función impultienda-webhook.
-export const IMPULTIENDA_CHECKOUT_BASE = "https://f7manager.impultienda.ar/o/";
+export const IMPULTIENDA_CHECKOUT_BASE = "https://checkout.f7manager.com/o/";
 
 // Parámetros del anuncio que se le pasan al checkout para que la venta quede atribuida.
 const FORWARDED_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "fbclid"];

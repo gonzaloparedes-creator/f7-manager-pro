@@ -3,7 +3,7 @@ import { checkoutUrl, IMPULTIENDA_CHECKOUT_BASE } from "@/lib/impultienda";
 import { PRICING, type Cycle, type PlanType } from "@/lib/plans";
 
 describe("links al checkout de Impultienda", () => {
-  it("hay un link por cada plan y ciclo (los embudos de f7manager.impultienda.ar)", () => {
+  it("hay un link por cada plan y ciclo (los embudos en checkout.f7manager.com)", () => {
     for (const plan of Object.keys(PRICING) as PlanType[]) {
       for (const cycle of Object.keys(PRICING[plan]) as Cycle[]) {
         expect(checkoutUrl(plan, cycle)).toBe(`${IMPULTIENDA_CHECKOUT_BASE}${plan}-${cycle}`);
